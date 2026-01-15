@@ -1,0 +1,17 @@
+{
+  "name": "cloudflare-skill-for-cc",
+  "owner": {
+    "name": "Ojoxux"
+  },
+  "plugins": [
+    {
+      "name": "cloudflare-skill",
+      "source": {
+        "source": "github",
+        "repo": "Ojoxux/cloudflare-skill-for-cc"
+      },
+      "description": "Comprehensive Cloudflare platform skill for Claude Code",
+      "version": "1.0.0"
+    }
+  ]
+}

@@ -15,6 +15,10 @@ Options:
   -l, --local     Install to project (.claude/skills/) [default]
   -h, --help      Show this help message
 
+Recommended: Use plugin install instead:
+  /plugin marketplace add Ojoxux/cloudflare-skill-for-cc
+  /plugin install cloudflare-skill@cloudflare-skill-for-cc
+
 Examples:
   # Project-level (available to anyone who clones this repo)
   curl -fsSL https://raw.githubusercontent.com/Ojoxux/cloudflare-skill-for-cc/main/install.sh | bash
@@ -66,10 +70,14 @@ main() {
   fi
 
   # Copy skill
-  cp -r "${tmp_dir}/.claude/skills/${SKILL_NAME}" "$skill_path"
+  cp -r "${tmp_dir}/skills/${SKILL_NAME}" "$skill_path"
 
   echo "Installed to: ${skill_path}"
   echo "Done."
+  echo ""
+  echo "Tip: You can also install via plugin:"
+  echo "  /plugin marketplace add Ojoxux/cloudflare-skill-for-cc"
+  echo "  /plugin install cloudflare-skill@cloudflare-skill-for-cc"
 }
 
 main "$@"

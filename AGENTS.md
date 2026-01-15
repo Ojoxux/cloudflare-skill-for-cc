@@ -4,31 +4,44 @@
 
 ## OVERVIEW
 
-Claude Code skill repository for Cloudflare platform—structured reference docs for AI/LLM consumption. No executable code.
+Claude Code plugin providing Cloudflare platform skill—structured reference docs for AI/LLM consumption. No executable code.
 
 ## STRUCTURE
 
 ```
 ./
-└── .claude/
-    └── skills/
-        └── cloudflare/
-            ├── SKILL.md              # Main skill manifest + decision trees
-            └── references/           # 60+ product subdirs
-                └── <product>/
-                    ├── README.md
-                    ├── api.md
-                    ├── configuration.md
-                    ├── patterns.md
-                    └── gotchas.md
+├── .claude-plugin/
+│   ├── plugin.json           # Plugin definition
+│   └── marketplace.json      # Marketplace definition
+└── skills/
+    └── cloudflare/
+        ├── SKILL.md              # Main skill manifest + decision trees
+        └── references/           # 60+ product subdirs
+            └── <product>/
+                ├── README.md
+                ├── api.md
+                ├── configuration.md
+                ├── patterns.md
+                └── gotchas.md
+```
+
+## INSTALL
+
+```bash
+# Via plugin (recommended)
+/plugin marketplace add Ojoxux/cloudflare-skill-for-cc
+/plugin install cloudflare-skill@cloudflare-skill-for-cc
+
+# Via curl
+curl -fsSL https://raw.githubusercontent.com/Ojoxux/cloudflare-skill-for-cc/main/install.sh | bash
 ```
 
 ## WHERE TO LOOK
 
 | Task | Location | Notes |
 |------|----------|-------|
-| Find a product | `.claude/skills/cloudflare/SKILL.md` | Decision trees + full index |
-| Product reference | `.claude/skills/cloudflare/references/<product>/` | 5-file structure |
+| Find a product | `skills/cloudflare/SKILL.md` | Decision trees + full index |
+| Product reference | `skills/cloudflare/references/<product>/` | 5-file structure |
 
 ## CONVENTIONS
 
@@ -42,16 +55,6 @@ Every product follows 5-file pattern:
 - `gotchas.md` — Pitfalls, limitations
 
 Some products use monolithic `README.md` instead.
-
-### YAML Frontmatter
-
-`SKILL.md` uses frontmatter for Claude Code:
-```yaml
----
-name: cloudflare
-description: Comprehensive Cloudflare platform skill...
----
-```
 
 ## ANTI-PATTERNS
 

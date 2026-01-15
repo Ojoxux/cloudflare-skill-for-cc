@@ -1,0 +1,9 @@
+{
+  "name": "cloudflare-skill",
+  "version": "1.0.0",
+  "description": "Comprehensive Cloudflare platform skill for Claude Code. Covers Workers, Pages, D1, R2, KV, Durable Objects, Workers AI, and 60+ more products.",
+  "author": {
+    "name": "Ojoxux"
+  },
+  "skills": "./skills/"
+}

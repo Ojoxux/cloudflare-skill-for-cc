@@ -6,6 +6,15 @@ Comprehensive Cloudflare platform reference docs for Claude Code. Covers Workers
 
 ## Install
 
+### Via Plugin (Recommended)
+
+```bash
+/plugin marketplace add Ojoxux/cloudflare-skill-for-cc
+/plugin install cloudflare-skill@cloudflare-skill-for-cc
+```
+
+### Via curl
+
 **Project-level** (available to anyone who clones your repo):
 
 ```bash
@@ -27,7 +36,7 @@ You can also invoke it directly with `/cloudflare`.
 ## Structure
 
 ```
-.claude/skills/cloudflare/
+skills/cloudflare/
 ├── SKILL.md              # Main manifest + decision trees
 └── references/           # 60+ product subdirectories
     └── <product>/
