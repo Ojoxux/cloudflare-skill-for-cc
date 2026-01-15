@@ -1,63 +1,46 @@
-# Cloudflare Skill for OpenCode
+# Cloudflare Skill for Claude Code
 
-Comprehensive Cloudflare platform reference docs for AI/LLM consumption. Covers Workers, Pages, storage (KV, D1, R2), AI (Workers AI, Vectorize, Agents SDK), networking, security, and infrastructure-as-code.
+Comprehensive Cloudflare platform reference docs for Claude Code. Covers Workers, Pages, storage (KV, D1, R2), AI (Workers AI, Vectorize, Agents SDK), networking, security, and infrastructure-as-code.
+
+> Based on [dmmulroy/cloudflare-skill](https://github.com/dmmulroy/cloudflare-skill) (OpenCode version)
 
 ## Install
 
-Local installation (current project only):
+**Project-level** (available to anyone who clones your repo):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/dmmulroy/cloudflare-skill/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Ojoxux/cloudflare-skill-for-cc/main/install.sh | bash
 ```
 
-Global installation (available in all projects):
+**Personal** (available in all your projects):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/dmmulroy/cloudflare-skill/main/install.sh | bash -s -- --global
+curl -fsSL https://raw.githubusercontent.com/Ojoxux/cloudflare-skill-for-cc/main/install.sh | bash -s -- --global
 ```
 
 ## Usage
 
-Once installed, the skill appears in OpenCode's `<available_skills>` list. The agent loads it automatically when working on Cloudflare tasks.
+Once installed, Claude Code automatically discovers the skill when working on Cloudflare tasks. Claude will ask for permission to use it when relevant.
 
-Use the `/cloudflare` command to load the skill and get contextual guidance:
-
-```
-/cloudflare set up a D1 database with migrations
-```
-
-### Updating
-
-To update to the latest version:
-
-```
-/cloudflare --update-skill
-```
+You can also invoke it directly with `/cloudflare`.
 
 ## Structure
 
-The installer adds both a skill and a command:
-
 ```
-# Skill (reference docs)
-skill/cloudflare/
+.claude/skills/cloudflare/
 ├── SKILL.md              # Main manifest + decision trees
-├── patterns.md           # Multi-product architecture patterns
-└── references/           # 60 product subdirectories
+└── references/           # 60+ product subdirectories
     └── <product>/
         ├── README.md         # Overview, when to use
         ├── api.md            # Runtime API reference
         ├── configuration.md  # wrangler.toml + bindings
         ├── patterns.md       # Usage patterns
         └── gotchas.md        # Pitfalls, limitations
-
-# Command (slash command)
-command/cloudflare.md     # /cloudflare entrypoint
 ```
 
 ### Decision Trees
 
-The main `SKILL.md` contains decision trees for:
+The `SKILL.md` contains decision trees for:
 - Running code (Workers, Pages, Durable Objects, Workflows, Containers)
 - Storage (KV, D1, R2, Queues, Vectorize)
 - AI/ML (Workers AI, Vectorize, Agents SDK, AI Gateway)

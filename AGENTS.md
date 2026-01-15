@@ -1,51 +1,36 @@
 # PROJECT KNOWLEDGE BASE
 
-**Generated:** 2026-01-12
-**Commit:** d22f19ea218c
+**Generated:** 2026-01-15
 
 ## OVERVIEW
 
-Documentation/skill repository for Cloudflare platform—structured reference docs for AI/LLM consumption. No executable code.
+Claude Code skill repository for Cloudflare platform—structured reference docs for AI/LLM consumption. No executable code.
 
 ## STRUCTURE
 
 ```
 ./
-└── skill/
-    └── cloudflare/
-        ├── SKILL.md              # Main skill manifest + decision trees
-        ├── patterns.md           # Architecture patterns
-        └── references/           # 60 product subdirs
-            └── <product>/
-                ├── README.md
-                ├── api.md
-                ├── configuration.md
-                ├── patterns.md
-                └── gotchas.md
+└── .claude/
+    └── skills/
+        └── cloudflare/
+            ├── SKILL.md              # Main skill manifest + decision trees
+            └── references/           # 60+ product subdirs
+                └── <product>/
+                    ├── README.md
+                    ├── api.md
+                    ├── configuration.md
+                    ├── patterns.md
+                    └── gotchas.md
 ```
 
 ## WHERE TO LOOK
 
 | Task | Location | Notes |
 |------|----------|-------|
-| Find a product | `skill/cloudflare/SKILL.md` | Decision trees + full index |
-| Product reference | `skill/cloudflare/references/<product>/` | 5-file structure |
-| Platform overview | `docs/products.md` | All 101 products listed |
+| Find a product | `.claude/skills/cloudflare/SKILL.md` | Decision trees + full index |
+| Product reference | `.claude/skills/cloudflare/references/<product>/` | 5-file structure |
 
 ## CONVENTIONS
-
-### VCS: jujutsu (NOT git)
-
-```bash
-# CORRECT
-jj status
-jj log
-jj new
-jj commit -m "msg"
-
-# WRONG - do not use
-git status  # .jj/ present = use jj
-```
 
 ### Reference File Structure
 
@@ -56,17 +41,15 @@ Every product follows 5-file pattern:
 - `patterns.md` — Usage patterns
 - `gotchas.md` — Pitfalls, limitations
 
-Some products use monolithic `SKILL.md` instead (migration in progress): `ai-gateway`, `c3`, `email-workers`, `pipelines`, `r2-sql`, `tail-workers`, `turn`, `vectorize`, `workers-ai`, `workers-vpc`, `zaraz`
+Some products use monolithic `README.md` instead.
 
 ### YAML Frontmatter
 
-`SKILL.md` files use frontmatter for machine parsing:
+`SKILL.md` uses frontmatter for Claude Code:
 ```yaml
 ---
-name: product-name
-description: Brief description
-references:
-  - related-product
+name: cloudflare
+description: Comprehensive Cloudflare platform skill...
 ---
 ```
 
@@ -99,25 +82,16 @@ try {
 } finally {
   await browser.close();
 }
-
-// ALWAYS call proxyToSandbox() first (sandbox)
-await proxyToSandbox();
 ```
 
 ### Configuration
 
 ```toml
 # ALWAYS set compatibility_date for new projects (workers)
-compatibility_date = "2026-01-12"
+compatibility_date = "2026-01-15"
 ```
-
-### Bot Management
-
-JSD (JavaScript Detection) cannot be used on first page visit—requires HTML page loaded first.
 
 ## NOTES
 
 - No CI/CD configured (docs-only repo)
 - No linting/formatting (no code to lint)
-- `.opencode/` contains plugin config, not project code
-- Two index locations exist: `SKILL.md` (primary) vs `docs/products.md` (overview)

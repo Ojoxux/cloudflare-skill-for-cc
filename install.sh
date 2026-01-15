@@ -1,23 +1,26 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_URL="https://github.com/dmmulroy/cloudflare-skill.git"
+REPO_URL="https://github.com/Ojoxux/cloudflare-skill-for-cc.git"
 SKILL_NAME="cloudflare"
 
 usage() {
   cat <<EOF
 Usage: $0 [OPTIONS]
 
-Install the Cloudflare skill for OpenCode.
+Install the Cloudflare skill for Claude Code.
 
 Options:
-  -g, --global    Install globally (~/.config/opencode/skill/)
-  -l, --local     Install locally (.opencode/skill/) [default]
+  -g, --global    Install to personal skills (~/.claude/skills/)
+  -l, --local     Install to project (.claude/skills/) [default]
   -h, --help      Show this help message
 
 Examples:
-  curl -fsSL https://raw.githubusercontent.com/dmmulroy/cloudflare-skill/main/install.sh | bash
-  curl -fsSL https://raw.githubusercontent.com/dmmulroy/cloudflare-skill/main/install.sh | bash -s -- --global
+  # Project-level (available to anyone who clones this repo)
+  curl -fsSL https://raw.githubusercontent.com/Ojoxux/cloudflare-skill-for-cc/main/install.sh | bash
+
+  # Personal (available in all your projects)
+  curl -fsSL https://raw.githubusercontent.com/Ojoxux/cloudflare-skill-for-cc/main/install.sh | bash -s -- --global
 EOF
 }
 
@@ -35,19 +38,12 @@ main() {
 
   local target_dir
   if [[ "$install_type" == "global" ]]; then
-    target_dir="${HOME}/.config/opencode/skill"
+    target_dir="${HOME}/.claude/skills"
   else
-    target_dir=".opencode/skill"
+    target_dir=".claude/skills"
   fi
 
   local skill_path="${target_dir}/${SKILL_NAME}"
-
-  local command_dir
-  if [[ "$install_type" == "global" ]]; then
-    command_dir="${HOME}/.config/opencode/command"
-  else
-    command_dir=".opencode/command"
-  fi
 
   echo "Installing ${SKILL_NAME} skill (${install_type})..."
 
@@ -70,18 +66,9 @@ main() {
   fi
 
   # Copy skill
-  cp -r "${tmp_dir}/skill/${SKILL_NAME}" "$skill_path"
+  cp -r "${tmp_dir}/.claude/skills/${SKILL_NAME}" "$skill_path"
 
-  # Install command
-  mkdir -p "$command_dir"
-  local command_path="${command_dir}/${SKILL_NAME}.md"
-  if [[ -d "$command_path" ]] || [[ -f "$command_path" ]]; then
-    rm -rf "$command_path"
-  fi
-  cp "${tmp_dir}/command/${SKILL_NAME}.md" "$command_path"
-
-  echo "Installed skill to: ${skill_path}"
-  echo "Installed command to: ${command_path}"
+  echo "Installed to: ${skill_path}"
   echo "Done."
 }
 
